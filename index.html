@@ -1336,7 +1336,8 @@ function buildDlg(dialogs, type) {
     var rid = 'r' + type + '_' + i;
     var lbl = isL ? ' &mdash; \u0443\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430' : isJ ? ' (A2)' : ' &mdash; \u0432\u044b!';
     var dispName = isL ? 'L\u00e9a' : d.n;
-    var spkRate = isL ? 'curSpeed' : '0.95';
+    var spsId = 'sps_' + rid;
+    var spkRate = isL ? ("getSpd('" + spsId + "')") : '0.95';
     h += '<div class="arow">'
       + '<div class="ava ' + d.w + '" onclick="spk(\'' + txt + '\',' + spkRate + ',\'' + d.w + '\')">' + (isL ? '&#x1F469;&#x200D;&#x1F3EB;' : d.w) + '</div>'
       + '<div class="bub ' + d.w + '">'
@@ -1347,9 +1348,9 @@ function buildDlg(dialogs, type) {
       + '<div class="crow">'
       + '<button class="pb' + (isJ ? ' pu' : '') + '" onclick="spk(\'' + txt + '\',' + spkRate + ',\'' + d.w + '\')">&#x25B6;</button>';
     if (isL) {
-      h += '<div class="sps" id="sps_' + rid + '">'
-        + '<button class="sp" onclick="setSpd(0.7,this,\'sps_' + rid + '\')">0.7&times;</button>'
-        + '<button class="sp on" onclick="setSpd(1.0,this,\'sps_' + rid + '\')">1&times;</button>'
+      h += '<div class="sps" id="' + spsId + '" data-speed="1.0">'
+        + '<button class="sp" onclick="setSpd(0.7,this,\'' + spsId + '\')">0.7&times;</button>'
+        + '<button class="sp on" onclick="setSpd(1.0,this,\'' + spsId + '\')">1&times;</button>'
         + '</div>'
         + '<button class="micbtn mic-rep" id="mic_L' + rid + '" onclick="startRec(\'mic_L' + rid + '\',\'' + txt + '\',\'L' + rid + '\')">&#x1F3A4; \u0413\u043e\u0432\u043e\u0440\u044e!</button>'
         + '<div class="splayer g-pl" id="pl_L' + rid + '">'
@@ -1361,7 +1362,7 @@ function buildDlg(dialogs, type) {
         + '<div class="sw" style="background:var(--g)"></div><div class="sw" style="background:var(--g)"></div><div class="sw" style="background:var(--g)"></div>'
         + '<div class="sw" style="background:var(--g)"></div><div class="sw" style="background:var(--g)"></div><div class="sw" style="background:var(--g)"></div>'
         + '</div></div>'
-        + '<div class="cmp-row"><button class="cmp-l" onclick="spk(\'' + txt + '\',curSpeed,\'L\')">&#x25B6; L\u00e9a</button>'
+        + '<div class="cmp-row"><button class="cmp-l" onclick="spk(\'' + txt + '\',getSpd(\'' + spsId + '\'),\'L\')">&#x25B6; L\u00e9a</button>'
         + '<button class="cmp-me" style="border-color:var(--g);color:var(--gd);background:var(--gl)" onclick="playRec(\'L' + rid + '\')">&#x25B6; \u042f</button>'
         + '<span class="cmp-hint">\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u0435!</span></div></div>';
     }
@@ -1733,11 +1734,16 @@ function applyMaleVoice(utterance) {
 }
 
 function setSpd(s, btn, gid) {
-  curSpeed = s;
   var g = document.getElementById(gid);
   if (!g) return;
+  g.dataset.speed = s;
   g.querySelectorAll('.sp').forEach(function(b){ b.classList.remove('on'); });
   btn.classList.add('on');
+}
+
+function getSpd(gid) {
+  var g = document.getElementById(gid);
+  return g ? parseFloat(g.dataset.speed || '1.0') : 1.0;
 }
 
 // ══════════════════════════════════════════════
