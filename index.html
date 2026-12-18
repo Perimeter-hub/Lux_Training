@@ -246,8 +246,8 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
     <div class="spl-person-t">&#x1F469;&#x200D;&#x1F3EB; Ваша команда:</div>
     <div class="spl-chars">
       <div class="spl-char">
-        <div class="spl-ava" style="background:linear-gradient(135deg,#C4282C,#8B1A1E)">L</div>
-        <div class="spl-char-n">Léon</div>
+        <div class="spl-ava" style="background:linear-gradient(135deg,#C4282C,#8B1A1E)">👩‍🏫</div>
+        <div class="spl-char-n">Léa</div>
         <div class="spl-char-r">носитель</div>
       </div>
       <div class="spl-char">
@@ -275,7 +275,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
   <div class="scr-title">&#x1F1F1;&#x1F1FA; Lëtzebuergesch Snell!</div>
   <div class="scr-sub">77 уроков &middot; A1 &rarr; B1 &middot; Sproochentest</div>
   <div class="home-hdr">
-    <div class="home-hdr-t">&#x1F468;&#x200D;&#x1F3EB; Léon говорит:</div>
+    <div class="home-hdr-t">&#x1F469;&#x200D;&#x1F3EB; Léa говорит:</div>
     <div class="home-hdr-d">&#xAB;Moien, Andrey! Wëllt dir Lëtzebuergesch léieren?&#xBB;<br>Доброе утро! Хотите учить люксембургский?</div>
   </div>
   <!-- Exam quick access -->
@@ -300,7 +300,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
 <!-- WORDS -->
 <div id="scr-words" class="scr">
   <div class="scr-title" id="words-title">Слова урока</div>
-  <div class="scr-sub">Нажмите на слово — Léon произнесёт</div>
+  <div class="scr-sub">Нажмите на слово — Léa произнесёт</div>
   <div class="tip"><span>&#x1F50A;</span><span>Слушайте и повторяйте вслух!</span></div>
   <div id="words-grid" class="wgrid"></div>
 </div>
@@ -355,7 +355,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
     <div class="pcard-t">&#x1F469;&#x200D;&#x1F3EB; Ваша команда</div>
     <div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bdr)">
       <div class="ava L" style="width:38px;height:38px;font-size:14px">L</div>
-      <div><div style="font-weight:700;font-size:14px">Léon</div><div style="font-size:12px;color:var(--txt2)">Учитель &middot; Носитель языка</div></div>
+      <div><div style="font-weight:700;font-size:14px">Léa</div><div style="font-size:12px;color:var(--txt2)">Учительница &middot; Носитель языка</div></div>
     </div>
     <div style="display:flex;gap:10px;align-items:center;padding:8px 0">
       <div class="ava J" style="width:38px;height:38px;font-size:14px">J</div>
@@ -1334,16 +1334,18 @@ function buildDlg(dialogs, type) {
     var isJ = d.w === 'J';
     var txt = d.t.replace(/'/g,'&#39;').replace(/"/g,'&quot;');
     var rid = 'r' + type + '_' + i;
-    var lbl = isL ? ' &mdash; \u0443\u0447\u0438\u0442\u0435\u043b\u044c' : isJ ? ' (A2)' : ' &mdash; \u0432\u044b!';
+    var lbl = isL ? ' &mdash; \u0443\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430' : isJ ? ' (A2)' : ' &mdash; \u0432\u044b!';
+    var dispName = isL ? 'L\u00e9a' : d.n;
+    var spkRate = isL ? 'curSpeed' : '0.95';
     h += '<div class="arow">'
-      + '<div class="ava ' + d.w + '" onclick="spk(\'' + txt + '\',' + (isL ? 'curSpeed' : '0.95') + ')">' + d.w + '</div>'
+      + '<div class="ava ' + d.w + '" onclick="spk(\'' + txt + '\',' + spkRate + ',\'' + d.w + '\')">' + (isL ? '&#x1F469;&#x200D;&#x1F3EB;' : d.w) + '</div>'
       + '<div class="bub ' + d.w + '">'
-      + '<div class="bwho">' + d.n + lbl + '</div>'
+      + '<div class="bwho">' + dispName + lbl + '</div>'
       + '<div class="bcz">' + d.t + '</div>'
       + (d.ph ? '<div class="bph">' + d.ph + '</div>' : '')
       + '<div class="bru">' + d.r + '</div>'
       + '<div class="crow">'
-      + '<button class="pb' + (isJ ? ' pu' : '') + '" onclick="spk(\'' + txt + '\',' + (isL ? 'curSpeed' : '0.95') + ')">&#x25B6;</button>';
+      + '<button class="pb' + (isJ ? ' pu' : '') + '" onclick="spk(\'' + txt + '\',' + spkRate + ',\'' + d.w + '\')">&#x25B6;</button>';
     if (isL) {
       h += '<div class="sps" id="sps_' + rid + '">'
         + '<button class="sp" onclick="setSpd(0.7,this,\'sps_' + rid + '\')">0.7&times;</button>'
@@ -1359,7 +1361,7 @@ function buildDlg(dialogs, type) {
         + '<div class="sw" style="background:var(--g)"></div><div class="sw" style="background:var(--g)"></div><div class="sw" style="background:var(--g)"></div>'
         + '<div class="sw" style="background:var(--g)"></div><div class="sw" style="background:var(--g)"></div><div class="sw" style="background:var(--g)"></div>'
         + '</div></div>'
-        + '<div class="cmp-row"><button class="cmp-l" onclick="spk(\'' + txt + '\',curSpeed)">&#x25B6; L\u00e9on</button>'
+        + '<div class="cmp-row"><button class="cmp-l" onclick="spk(\'' + txt + '\',curSpeed,\'L\')">&#x25B6; L\u00e9a</button>'
         + '<button class="cmp-me" style="border-color:var(--g);color:var(--gd);background:var(--gl)" onclick="playRec(\'L' + rid + '\')">&#x25B6; \u042f</button>'
         + '<span class="cmp-hint">\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u0435!</span></div></div>';
     }
@@ -1376,7 +1378,7 @@ function buildDlg(dialogs, type) {
         + '<div class="sw"></div><div class="sw"></div><div class="sw"></div>'
         + '<div class="sw"></div><div class="sw"></div><div class="sw"></div>'
         + '</div></div>'
-        + '<div class="cmp-row"><button class="cmp-l" onclick="spk(\'' + txt + '\',curSpeed)">&#x25B6; L\u00e9on</button>'
+        + '<div class="cmp-row"><button class="cmp-l" onclick="spk(\'' + txt + '\',curSpeed,\'L\')">&#x25B6; L\u00e9a</button>'
         + '<button class="cmp-me' + (isJ ? ' pu' : '') + '" onclick="playRec(\'' + rid + '\')">&#x25B6; \u042f</button>'
         + '<span class="cmp-hint">\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u0435!</span></div></div>';
     }
@@ -1630,15 +1632,17 @@ function markDone(id) {
 var _piperAudioCtx = null;
 var _piperSrc = null;
 
-function spk(text, rate) {
+function spk(text, rate, speaker) {
   var clean = text.replace(/&#?\w+;/g, ' ').replace(/\s+/g, ' ').trim();
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   if (_piperSrc) { try { _piperSrc.stop(); } catch(e){} _piperSrc = null; }
-  if (window.piperReady && window.piperTTS) {
+  var isTeacher = !speaker || speaker === 'L';
+  if (isTeacher && window.piperReady && window.piperPredict) {
     spkPiper(clean, rate || 1.0);
   } else {
     setTimeout(function() {
-      if (rate && rate < 0.85) { spkSlow(clean, rate); } else { spkDirect(clean, rate); }
+      if (rate && rate < 0.85) { spkSlow(clean, rate, !isTeacher); }
+      else { spkDirect(clean, rate, !isTeacher); }
     }, 80);
   }
 }
@@ -1663,17 +1667,17 @@ function spkPiper(text, rate) {
   });
 }
 
-function spkDirect(text, rate) {
+function spkDirect(text, rate, male) {
   if (!window.speechSynthesis) return;
   var u = new SpeechSynthesisUtterance(text);
   u.lang = 'de-DE';
   u.rate = rate || 1.0;
-  u.pitch = 1.0;
-  applyVoice(u);
+  u.pitch = male ? 0.85 : 1.0;
+  male ? applyMaleVoice(u) : applyVoice(u);
   window.speechSynthesis.speak(u);
 }
 
-function spkSlow(text, rate) {
+function spkSlow(text, rate, male) {
   if (!window.speechSynthesis) return;
   var words = text.split(' ');
   var chunks = [];
@@ -1688,8 +1692,8 @@ function spkSlow(text, rate) {
     var u = new SpeechSynthesisUtterance(chunks[idx]);
     u.lang = 'de-DE';
     u.rate = 0.85;
-    u.pitch = 1.0;
-    applyVoice(u);
+    u.pitch = male ? 0.85 : 1.0;
+    male ? applyMaleVoice(u) : applyVoice(u);
     u.onend = function() { idx++; if (idx < chunks.length) setTimeout(next, pauseMs); };
     window.speechSynthesis.speak(u);
   }
@@ -1704,6 +1708,28 @@ function applyVoice(utterance) {
       utterance.voice = voices[i]; return;
     }
   }
+}
+
+function applyMaleVoice(utterance) {
+  if (!window.speechSynthesis) return;
+  var voices = window.speechSynthesis.getVoices();
+  var maleHints = ['stefan', 'markus', 'yannick', 'hans', 'thomas', 'male'];
+  for (var i = 0; i < voices.length; i++) {
+    var v = voices[i];
+    if (!v.lang || v.lang.indexOf('de') !== 0) continue;
+    var n = v.name.toLowerCase();
+    for (var j = 0; j < maleHints.length; j++) {
+      if (n.indexOf(maleHints[j]) >= 0) { utterance.voice = v; return; }
+    }
+  }
+  // Fallback: any German voice that's not Anna
+  for (var i = 0; i < voices.length; i++) {
+    var v = voices[i];
+    if (v.lang && v.lang.indexOf('de') === 0 && v.name.toLowerCase().indexOf('anna') < 0) {
+      utterance.voice = v; return;
+    }
+  }
+  applyVoice(utterance);
 }
 
 function setSpd(s, btn, gid) {
