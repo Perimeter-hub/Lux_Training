@@ -32,7 +32,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
 .scr{display:none;padding:14px}.scr.on{display:block}
 
 /* SPLASH */
-#scr-splash{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 130px);padding:20px}
+#scr-splash{display:none!important}
 .spl-card{width:180px;height:200px;background:var(--g);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 6px 24px rgba(196,40,44,.35)}
 .spl-flag{font-size:32px;margin-bottom:4px}
 .spl-name{font-size:22px;font-weight:900;color:#fff;letter-spacing:-1px;text-align:center;line-height:1.1}
@@ -232,7 +232,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
 <div id="main">
 
 <!-- SPLASH -->
-<div id="scr-splash" class="scr on">
+<div id="scr-splash" class="scr" style="display:none!important">
   <div class="spl-card">
     <div class="spl-flag">&#x1F1F1;&#x1F1FA;</div>
     <div class="spl-name">Lëtzebuergesch</div>
@@ -271,7 +271,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
 </div>
 
 <!-- HOME -->
-<div id="scr-home" class="scr">
+<div id="scr-home" class="scr on">
   <div class="scr-title">&#x1F1F1;&#x1F1FA; Lëtzebuergesch Snell!</div>
   <div class="scr-sub">77 уроков &middot; A1 &rarr; B1 &middot; Sproochentest</div>
   <div class="home-hdr">
@@ -379,34 +379,18 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
 <!-- VOICE MODAL -->
 <div id="voice-modal">
   <div class="vm-box">
-    <div class="vm-title">&#x1F50A; Настройка голоса</div>
-    <div class="vm-sub">Для люксембургского используется немецкий голос (de-DE) — ближайший доступный по звучанию.</div>
-    <div class="vm-section" id="vm-ok" style="display:none">
-      <div class="vm-t">&#x2705; Немецкий голос найден!</div>
-      <div class="vm-step">Голос: <b id="vm-voice-name">—</b></div>
-      <div class="vm-step">Произношение будет приближено к люксембургскому.</div>
+    <div class="vm-title">&#x1F50A; Luxembourgish Voice</div>
+    <div class="vm-sub" id="vm-piper-loading">Loading native Luxembourgish voice (Piper TTS)&#x2026;<br>~55 MB on first load, then cached offline.</div>
+    <div class="vm-section" id="vm-piper-ok" style="display:none">
+      <div class="vm-t">&#x2705; Native Luxembourgish voice ready!</div>
+      <div class="vm-step">Voice: <b>Marylux (lb-LU)</b> — sounds like a real Luxembourger.</div>
     </div>
-    <div class="vm-section err" id="vm-err" style="display:none">
-      <div class="vm-t">&#x26A0;&#xFE0F; Немецкий голос не найден</div>
-      <div class="vm-step">Установите немецкий язык (Deutsch) в настройках синтеза речи.</div>
+    <div class="vm-section err" id="vm-piper-err" style="display:none">
+      <div class="vm-t">&#x26A0;&#xFE0F; Using German voice (de-DE) as fallback</div>
+      <div class="vm-step">Native Luxembourgish voice failed to load. Check your internet connection.</div>
     </div>
-    <div class="vm-section warn" id="vm-android" style="display:none">
-      <div class="vm-t">&#x1F4F1; Android</div>
-      <div class="vm-step"><b>1.</b> Настройки → Язык и ввод → Синтез речи</div>
-      <div class="vm-step"><b>2.</b> Google TTS → Язык → добавить <b>Deutsch</b></div>
-    </div>
-    <div class="vm-section warn" id="vm-ios" style="display:none">
-      <div class="vm-t">&#x1F34E; iPhone/iPad</div>
-      <div class="vm-step"><b>1.</b> Настройки → Универсальный доступ → Голоса</div>
-      <div class="vm-step"><b>2.</b> Добавьте голос <b>Deutsch → Anna</b></div>
-    </div>
-    <div class="vm-section warn" id="vm-win" style="display:none">
-      <div class="vm-t">&#x1F4BB; Windows</div>
-      <div class="vm-step"><b>1.</b> Параметры → Время и язык → Добавить язык <b>Deutsch</b></div>
-      <div class="vm-step"><b>2.</b> Отметьте «Синтез речи», перезапустите Chrome</div>
-    </div>
-    <button class="vm-ok-btn" onclick="closeVoiceModal()">Понятно, начать! &rarr;</button>
-    <span class="vm-skip" onclick="closeVoiceModal()">Пропустить</span>
+    <button class="vm-ok-btn" onclick="closeVoiceModal()">Got it, start! &rarr;</button>
+    <span class="vm-skip" onclick="closeVoiceModal()">Skip</span>
   </div>
 </div>
 
@@ -832,8 +816,7 @@ var L = [
   {q:"Что нужно для получения люксембургского гражданства?",o:["Только жить 5 лет","Сдать Sproochentest по люксембургскому","Знать историю страны","Платить налоги 10 лет"],c:1,ok:"Правильно! Sproochentest = обязательный языковой тест для получения гражданства",no:"Нет. Sproochentest — обязательный экзамен по люксембургскому языку",exp:"Для гражданства нужно: жить 5+ лет, пройти курс гражданского образования, сдать Sproochentest (A2-B1)."},
   {q:"Какой уровень нужен для Sproochentest?",o:["A1","A2-B1","B2","C1"],c:1,ok:"Верно! Нужен уровень A2-B1 по люксембургскому",no:"Нет. Sproochentest требует уровень A2-B1",exp:"Именно поэтому наш курс из 77 уроков ведёт с нуля до уровня B1 — достаточного для сдачи экзамена!"}
  ]
-}
-];
+},
 
 {id:16,title:"Wieder a Saisons",icon:"🌤️",level:"A2",ru_title:"Погода и времена года",type:"normal",
  words:[
@@ -1627,21 +1610,46 @@ function markDone(id) {
 }
 
 // ══════════════════════════════════════════════
-// РЕЧЬ — de-DE голос
+// TTS — Piper lb-LU (native), fallback de-DE
 // ══════════════════════════════════════════════
+var _piperAudioCtx = null;
+var _piperSrc = null;
+
 function spk(text, rate) {
-  if (!window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  setTimeout(function() {
-    if (rate < 0.85) {
-      spkSlow(text, rate);
-    } else {
-      spkDirect(text, rate);
+  var clean = text.replace(/&#?\w+;/g, ' ').replace(/\s+/g, ' ').trim();
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  if (_piperSrc) { try { _piperSrc.stop(); } catch(e){} _piperSrc = null; }
+  if (window.piperReady && window.piperTTS) {
+    spkPiper(clean, rate || 1.0);
+  } else {
+    setTimeout(function() {
+      if (rate && rate < 0.85) { spkSlow(clean, rate); } else { spkDirect(clean, rate); }
+    }, 80);
+  }
+}
+
+function spkPiper(text, rate) {
+  window.piperPredict(window.piperVoice, text).then(function(blob) {
+    var url = URL.createObjectURL(blob);
+    if (window._piperAudio) {
+      window._piperAudio.pause();
+      URL.revokeObjectURL(window._piperAudio.src);
     }
-  }, 80);
+    var audio = new Audio(url);
+    audio.playbackRate = rate || 1.0;
+    window._piperAudio = audio;
+    audio.play().catch(function(e) {
+      console.warn('Piper play error:', e);
+      spkDirect(text, rate);
+    });
+  }).catch(function(e) {
+    console.warn('Piper speak error:', e);
+    spkDirect(text, rate);
+  });
 }
 
 function spkDirect(text, rate) {
+  if (!window.speechSynthesis) return;
   var u = new SpeechSynthesisUtterance(text);
   u.lang = 'de-DE';
   u.rate = rate || 1.0;
@@ -1651,6 +1659,7 @@ function spkDirect(text, rate) {
 }
 
 function spkSlow(text, rate) {
+  if (!window.speechSynthesis) return;
   var words = text.split(' ');
   var chunks = [];
   for (var i = 0; i < words.length; i += 2) {
@@ -1666,16 +1675,14 @@ function spkSlow(text, rate) {
     u.rate = 0.85;
     u.pitch = 1.0;
     applyVoice(u);
-    u.onend = function() {
-      idx++;
-      if (idx < chunks.length) setTimeout(next, pauseMs);
-    };
+    u.onend = function() { idx++; if (idx < chunks.length) setTimeout(next, pauseMs); };
     window.speechSynthesis.speak(u);
   }
   next();
 }
 
 function applyVoice(utterance) {
+  if (!window.speechSynthesis) return;
   var voices = window.speechSynthesis.getVoices();
   for (var i = 0; i < voices.length; i++) {
     if (voices[i].lang && voices[i].lang.indexOf('de') === 0) {
@@ -1778,32 +1785,27 @@ function detectPlatform() {
 function checkVoiceAndShow() {
   if (localStorage.getItem('lux77voice')) return;
   setTimeout(function() {
-    var voices = window.speechSynthesis.getVoices();
-    var deVoice = null;
-    for (var i = 0; i < voices.length; i++) {
-      if (voices[i].lang && voices[i].lang.indexOf('de') === 0) { deVoice = voices[i]; break; }
-    }
-    var modal = document.getElementById('voice-modal');
-    modal.classList.add('show');
-    if (deVoice) {
-      document.getElementById('vm-ok').style.display = 'block';
-      document.getElementById('vm-voice-name').textContent = deVoice.name;
-    } else {
-      document.getElementById('vm-err').style.display = 'block';
-      var p = detectPlatform();
-      var el = document.getElementById('vm-' + p);
-      if (el) el.style.display = 'block';
-      else {
-        document.getElementById('vm-android').style.display = 'block';
-        document.getElementById('vm-ios').style.display = 'block';
-      }
-    }
-  }, 1500);
+    document.getElementById('voice-modal').classList.add('show');
+    setTimeout(function() {
+      if (!document.getElementById('voice-modal').classList.contains('show')) return;
+      document.getElementById('voice-modal').classList.remove('show');
+      localStorage.setItem('lux77voice', '1');
+    }, 8000);
+  }, 3000);
 }
 
 function closeVoiceModal() {
   document.getElementById('voice-modal').classList.remove('show');
   localStorage.setItem('lux77voice', '1');
+}
+
+function piperStatusUpdate(ready) {
+  var loading = document.getElementById('vm-piper-loading');
+  var ok = document.getElementById('vm-piper-ok');
+  var err = document.getElementById('vm-piper-err');
+  if (loading) loading.style.display = 'none';
+  if (ready) { if (ok) ok.style.display = 'block'; }
+  else { if (err) err.style.display = 'block'; }
 }
 
 // ══════════════════════════════════════════════
@@ -1816,13 +1818,31 @@ if (window.speechSynthesis) {
 var hasDone = false;
 try { hasDone = JSON.parse(localStorage.getItem('lux77') || '[]').length > 0; } catch(e){}
 if (hasDone) { showScr('home'); setNav('nb-home'); }
-// init done
-if(false && _pendingNav==='home'||!_pendingNav){_goHome();}
-else if(_pendingNav==='exam'){_goExam();}
-else if(_pendingNav==='progress'){_goProgress();}
-else if(_pendingNav){_goTab(_pendingNav);}
 buildHome();
 checkVoiceAndShow();
+</script>
+
+<script type="module">
+(async function() {
+  window.piperReady = false;
+  if (location.protocol === 'file:') {
+    console.info('Piper lb-LU: requires HTTP server, using de-DE fallback');
+    return;
+  }
+  try {
+    var mod = await import('https://unpkg.com/@realtimex/piper-tts-web@1.1.1/dist/piper-tts-web.js');
+    await mod.download('lb_LU-marylux-medium');
+    window.piperPredict = mod.predict;
+    window.piperVoice = 'lb_LU-marylux-medium';
+    window.piperReady = true;
+    if (typeof piperStatusUpdate === 'function') piperStatusUpdate(true);
+    console.log('Piper lb-LU: ready (Marylux native voice)');
+  } catch(e) {
+    console.warn('Piper lb-LU failed, using de-DE fallback:', e.message || e);
+    window.piperReady = false;
+    if (typeof piperStatusUpdate === 'function') piperStatusUpdate(false);
+  }
+})();
 </script>
 </body>
 </html>
