@@ -1638,12 +1638,14 @@ function spk(text, rate, speaker) {
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   if (_piperSrc) { try { _piperSrc.stop(); } catch(e){} _piperSrc = null; }
   var isTeacher = !speaker || speaker === 'L';
+  var isJohn = speaker === 'J';
   if (isTeacher && window.piperReady && window.piperPredict) {
     spkPiper(clean, rate || 1.0);
   } else {
+    var lang = isJohn ? 'fr-FR' : 'de-DE';
     setTimeout(function() {
-      if (rate && rate < 0.85) { spkSlow(clean, rate, !isTeacher); }
-      else { spkDirect(clean, rate, !isTeacher); }
+      if (rate && rate < 0.85) { spkSlow(clean, rate, !isTeacher, lang); }
+      else { spkDirect(clean, rate, !isTeacher, lang); }
     }, 80);
   }
 }
@@ -1668,17 +1670,18 @@ function spkPiper(text, rate) {
   });
 }
 
-function spkDirect(text, rate, male) {
+function spkDirect(text, rate, male, lang) {
   if (!window.speechSynthesis) return;
   var u = new SpeechSynthesisUtterance(text);
-  u.lang = 'de-DE';
+  u.lang = lang || 'de-DE';
   u.rate = rate || 1.0;
   u.pitch = male ? 0.85 : 1.0;
-  male ? applyMaleVoice(u) : applyVoice(u);
+  if (lang && lang.indexOf('fr') === 0) { applyFrenchMaleVoice(u); }
+  else { male ? applyMaleVoice(u) : applyVoice(u); }
   window.speechSynthesis.speak(u);
 }
 
-function spkSlow(text, rate, male) {
+function spkSlow(text, rate, male, lang) {
   if (!window.speechSynthesis) return;
   var words = text.split(' ');
   var chunks = [];
@@ -1688,13 +1691,15 @@ function spkSlow(text, rate, male) {
   }
   var pauseMs = Math.round((1.0 - rate) * 1800);
   var idx = 0;
+  var useLang = lang || 'de-DE';
   function next() {
     if (idx >= chunks.length) return;
     var u = new SpeechSynthesisUtterance(chunks[idx]);
-    u.lang = 'de-DE';
+    u.lang = useLang;
     u.rate = 0.85;
     u.pitch = male ? 0.85 : 1.0;
-    male ? applyMaleVoice(u) : applyVoice(u);
+    if (useLang.indexOf('fr') === 0) { applyFrenchMaleVoice(u); }
+    else { male ? applyMaleVoice(u) : applyVoice(u); }
     u.onend = function() { idx++; if (idx < chunks.length) setTimeout(next, pauseMs); };
     window.speechSynthesis.speak(u);
   }
@@ -1731,6 +1736,35 @@ function applyMaleVoice(utterance) {
     }
   }
   applyVoice(utterance);
+}
+
+function applyFrenchMaleVoice(utterance) {
+  if (!window.speechSynthesis) return;
+  var voices = window.speechSynthesis.getVoices();
+  // Priority: French male voices by name
+  var maleNames = ['thomas', 'nicolas', 'pierre', 'jean', 'maxime', 'claude', 'male', 'homme'];
+  for (var i = 0; i < voices.length; i++) {
+    var v = voices[i];
+    if (!v.lang || v.lang.indexOf('fr') !== 0) continue;
+    var n = v.name.toLowerCase();
+    for (var j = 0; j < maleNames.length; j++) {
+      if (n.indexOf(maleNames[j]) >= 0) { utterance.voice = v; return; }
+    }
+  }
+  // Fallback: any French voice that's not obviously female
+  var femNames = ['amelie', 'alice', 'julie', 'marie', 'female', 'femme', 'audrey', 'valerie'];
+  for (var i = 0; i < voices.length; i++) {
+    var v = voices[i];
+    if (!v.lang || v.lang.indexOf('fr') !== 0) continue;
+    var n = v.name.toLowerCase();
+    var isFem = false;
+    for (var j = 0; j < femNames.length; j++) { if (n.indexOf(femNames[j]) >= 0) { isFem = true; break; } }
+    if (!isFem) { utterance.voice = v; return; }
+  }
+  // Last resort: first available French voice
+  for (var i = 0; i < voices.length; i++) {
+    if (voices[i].lang && voices[i].lang.indexOf('fr') === 0) { utterance.voice = voices[i]; return; }
+  }
 }
 
 function setSpd(s, btn, gid) {
