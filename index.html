@@ -380,7 +380,14 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
 <div id="voice-modal">
   <div class="vm-box">
     <div class="vm-title">&#x1F50A; Luxembourgish Voice</div>
-    <div class="vm-sub" id="vm-piper-loading">Loading native Luxembourgish voice (Piper TTS)&#x2026;<br>~55 MB on first load, then cached offline.</div>
+    <div class="vm-sub" id="vm-piper-loading">Loading native Luxembourgish voice (Piper TTS)&#x2026;<br>~55 MB on first load, then cached offline.<br>
+      <div id="vm-piper-progress" style="margin-top:8px;display:none">
+        <div style="background:#E0E0E0;border-radius:4px;height:6px;overflow:hidden">
+          <div id="vm-piper-bar" style="background:#C4282C;height:6px;width:0%;transition:width 0.3s"></div>
+        </div>
+        <div id="vm-piper-pct" style="font-size:11px;color:#666;margin-top:4px;text-align:center">0%</div>
+      </div>
+    </div>
     <div class="vm-section" id="vm-piper-ok" style="display:none">
       <div class="vm-t">&#x2705; Native Luxembourgish voice ready!</div>
       <div class="vm-step">Voice: <b>Marylux (lb-LU)</b> — sounds like a real Luxembourger.</div>
@@ -1651,7 +1658,7 @@ function spk(text, rate, speaker) {
 }
 
 function spkPiper(text, rate) {
-  window.piperPredict(window.piperVoice, text).then(function(blob) {
+  window.piperPredict({voiceId: window.piperVoice, text: text}).then(function(blob) {
     var url = URL.createObjectURL(blob);
     if (window._piperAudio) {
       window._piperAudio.pause();
@@ -1937,7 +1944,15 @@ checkVoiceAndShow();
   }
   try {
     var mod = await import('https://unpkg.com/@realtimex/piper-tts-web@1.1.1/dist/piper-tts-web.js');
-    await mod.download('lb_LU-marylux-medium');
+    var prog = document.getElementById('vm-piper-progress');
+    var bar = document.getElementById('vm-piper-bar');
+    var pct = document.getElementById('vm-piper-pct');
+    if (prog) prog.style.display = 'block';
+    await mod.download('lb_LU-marylux-medium', function(p) {
+      var v = Math.round((p || 0) * 100);
+      if (bar) bar.style.width = v + '%';
+      if (pct) pct.textContent = v + '%';
+    });
     window.piperPredict = mod.predict;
     window.piperVoice = 'lb_LU-marylux-medium';
     window.piperReady = true;
