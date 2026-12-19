@@ -267,7 +267,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
     <div class="spl-hobby">&#x1F3CE;&#xFE0F; Formula 1 — специальные диалоги про гонки</div>
     <div class="spl-hobby">&#x265F;&#xFE0F; Шахматы — клуб, турниры, термины</div>
   </div>
-  <button class="spl-btn" onclick="window.goHome&&window.goHome()">Начать обучение &rarr;</button>
+  <button class="spl-btn" onclick="goHome()">Начать обучение &rarr;</button>
 </div>
 
 <!-- HOME -->
@@ -280,7 +280,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
   </div>
   <!-- Exam quick access -->
   <div style="display:flex;gap:9px;margin-bottom:13px">
-    <button onclick="window.goExam&&window.goExam()" style="flex:1;padding:11px;background:var(--bll);border:1.5px solid #85B7EB;border-radius:var(--r);cursor:pointer;text-align:left">
+    <button onclick="goExam()" style="flex:1;padding:11px;background:var(--bll);border:1.5px solid #85B7EB;border-radius:var(--r);cursor:pointer;text-align:left">
       <div style="font-size:13px;font-weight:700;color:#0C447C">&#x1F4DD; Модельный экзамен</div>
       <div style="font-size:11px;color:#185FA5;margin-top:2px">Sproochentest — в любое время</div>
     </button>
@@ -343,7 +343,7 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
         <div style="font-size:12px;color:var(--txt2)">Успех</div>
       </div>
     </div>
-    <button onclick="window.goExam&&window.goExam()" style="width:100%;padding:11px;background:var(--bll);border:1.5px solid #85B7EB;border-radius:var(--r);font-size:14px;font-weight:700;color:#0C447C;cursor:pointer">
+    <button onclick="goExam()" style="width:100%;padding:11px;background:var(--bll);border:1.5px solid #85B7EB;border-radius:var(--r);font-size:14px;font-weight:700;color:#0C447C;cursor:pointer">
       &#x1F4DD; Пройти экзамен ещё раз
     </button>
   </div>
@@ -368,12 +368,12 @@ body{font-family:-apple-system,Roboto,sans-serif;background:var(--bg);overflow:h
 
 <!-- BOTTOM NAV -->
 <div id="bottomnav">
-  <button class="nvi" id="nb-home" onclick="window.goHome&&window.goHome()"><span class="nvi-i">&#x1F3E0;</span><span class="nvi-l">Уроки</span></button>
-  <button class="nvi" id="nb-lesson" onclick="window.goTab&&window.goTab('lesson')"><span class="nvi-i">&#x1F4AC;</span><span class="nvi-l">Диалог</span></button>
-  <button class="nvi" id="nb-words" onclick="window.goTab&&window.goTab('words')"><span class="nvi-i">&#x1F4D6;</span><span class="nvi-l">Слова</span></button>
-  <button class="nvi" id="nb-exercise" onclick="window.goTab&&window.goTab('exercise')"><span class="nvi-i">&#x270F;&#xFE0F;</span><span class="nvi-l">Задание</span></button>
-  <button class="nvi" id="nb-exam" onclick="window.goExam&&window.goExam()"><span class="nvi-i">&#x1F4DD;</span><span class="nvi-l">Экзамен</span></button>
-  <button class="nvi" id="nb-progress" onclick="window.goProgress&&window.goProgress()"><span class="nvi-i">&#x1F4CA;</span><span class="nvi-l">Прогресс</span></button>
+  <button class="nvi" id="nb-home" onclick="goHome()"><span class="nvi-i">&#x1F3E0;</span><span class="nvi-l">Уроки</span></button>
+  <button class="nvi" id="nb-lesson" onclick="goTab('lesson')"><span class="nvi-i">&#x1F4AC;</span><span class="nvi-l">Диалог</span></button>
+  <button class="nvi" id="nb-words" onclick="goTab('words')"><span class="nvi-i">&#x1F4D6;</span><span class="nvi-l">Слова</span></button>
+  <button class="nvi" id="nb-exercise" onclick="goTab('exercise')"><span class="nvi-i">&#x270F;&#xFE0F;</span><span class="nvi-l">Задание</span></button>
+  <button class="nvi" id="nb-exam" onclick="goExam()"><span class="nvi-i">&#x1F4DD;</span><span class="nvi-l">Экзамен</span></button>
+  <button class="nvi" id="nb-progress" onclick="goProgress()"><span class="nvi-i">&#x1F4CA;</span><span class="nvi-l">Прогресс</span></button>
 </div>
 
 <!-- VOICE MODAL -->
@@ -416,8 +416,8 @@ var L = [
   {w:"L",n:"Léon",t:"Super! Dann fange mer un.",ph:"[Зупэр! Дан фангэ мэр ун]",r:"Отлично! Тогда начинаем."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"Wéi schreift een op Lëtzebuergesch?",ph:"",r:"Как пишут по-люксембургски?"},
-  {w:"J",n:"John",t:"D'Alphabet ass ähnlech wéi Däitsch, mä mir hunn den ë a Lëtzebuergesch. Et ass e bëssen anescht!",ph:"",r:"Алфавит похож на немецкий, но у нас есть ë в люксембургском. Немного по-другому!"}
+  {w:"L",n:"Léon",t:"Wéi schreift een op Lëtzebuergesch?",ph:"[Вэй шрэйфт эн оп Лэцэбуэргэш?]",r:"Как пишут по-люксембургски?"},
+  {w:"J",n:"John",t:"D'Alphabet ass ähnlech wéi Däitsch, mä mir hunn den ë a Lëtzebuergesch. Et ass e bëssen anescht!",ph:"[Дэ Алфа-бэт ас энлэх вэй Дэйтш, мэ мир хун дэн э а Лэцэбуэргэш. Эт ас э бэшэн анэшт!]",r:"Алфавит похож на немецкий, но у нас есть ë в люксембургском. Немного по-другому!"}
  ],
  ex:[
   {q:"Как сказать «Привет» по-люксембургски?",o:["Hallo","Moien","Bonjour","Guten Morgen"],c:1,ok:"Верно! Moien — главное люксембургское приветствие",no:"Нет. Привет = Moien [Мо́йен]",exp:"Moien используется весь день — утром, днём и вечером. Это самое важное слово!"},
@@ -445,8 +445,8 @@ var L = [
   {w:"L",n:"Léon",t:"Ech si véierzeg Joer al. Schéi Bekanntschaft!",ph:"[Эх си фэ́рцэх йор ал. Шэй Бэка́нтшафт!]",r:"Мне сорок лет. Приятно познакомиться!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéi laang léiers du Lëtzebuergesch?",ph:"",r:"Джон, как давно ты учишь люксембургский?"},
-  {w:"J",n:"John",t:"Ech léieren Lëtzebuergesch zanter sechs Méint. Et ass net einfach, mä ech maachen Fortschrëtter!",ph:"",r:"Я учу люксембургский шесть месяцев. Это не легко, но я делаю успехи!"}
+  {w:"L",n:"Léon",t:"John, wéi laang léiers du Lëtzebuergesch?",ph:"[Йон, вэй лаанг лэйэрс ду Лэцэбуэргэш?]",r:"Джон, как давно ты учишь люксембургский?"},
+  {w:"J",n:"John",t:"Ech léieren Lëtzebuergesch zanter sechs Méint. Et ass net einfach, mä ech maachen Fortschrëtter!",ph:"[Эх лэйрэн Лэцэбуэргэш за́нтэр зэхс Мэйнт. Эт ас нэт эйнфах, мэ эх махэн Форт-шрэтэр!]",r:"Я учу люксембургский шесть месяцев. Это не легко, но я делаю успехи!"}
  ],
  ex:[
   {q:"Как сказать «Меня зовут...» по-люксембургски?",o:["Ech kommen aus...","Ech heeschen...","Ech si... Joer al","Wéi heeschs du?"],c:1,ok:"Верно! Ech heeschen... = Меня зовут...",no:"Нет. Меня зовут = Ech heeschen...",exp:"heeschen — глагол «называться». Ech heeschen Andrey = Меня зовут Андрей."},
@@ -472,8 +472,8 @@ var L = [
   {w:"L",n:"Léon",t:"Dräi! Lëtzebuergesch, Däitsch a Franséisch.",ph:"[Дрэй! Лэцэбуэргэш, Дэйтш а Фра́нзэйш]",r:"Три! Люксембургский, немецкий и французский."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéivill Leit wunnen zu Lëtzebuerg?",ph:"",r:"Джон, сколько людей живёт в Люксембурге?"},
-  {w:"J",n:"John",t:"Ech mengen et sinn ongeféier sechshonnert dausend. Bal d'Hallschent si Auslänner! Et ass e richtege Melting Pot.",ph:"",r:"Я думаю около шестисот тысяч. Почти половина — иностранцы! Настоящий плавильный котёл."}
+  {w:"L",n:"Léon",t:"John, wéivill Leit wunnen zu Lëtzebuerg?",ph:"[Йон, вэйвил Лэйт вунэн цу Лэцэбуэрг?]",r:"Джон, сколько людей живёт в Люксембурге?"},
+  {w:"J",n:"John",t:"Ech mengen et sinn ongeféier sechshonnert dausend. Bal d'Hallschent si Auslänner! Et ass e richtege Melting Pot.",ph:"[Эх мэнгэн эт зин ун-гэ-фэйр зэхс-хонэрт да́узэнт. Баль дэ Хальшэнт зи Аус-лэнэр! Эт ас э рихтэгэ Мэлтинг Пот]",r:"Я думаю около шестисот тысяч. Почти половина — иностранцы! Настоящий плавильный котёл."}
  ],
  ex:[
   {q:"Как по-люксембургски «три»?",o:["zwee","dräi","véier","fënnef"],c:1,ok:"Верно! dräi = три",no:"Нет. Три = dräi [дрэй]",exp:"dräi звучит похоже на немецкое drei. Люксембургский и немецкий — языки-братья!"},
@@ -500,8 +500,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Hei sinn fënnef Euro. Merci!",ph:"[Хэй зин фэнэф Ойро. Мэрси!]",r:"Вот пять евро. Спасибо!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, gees du oft an d'Café?",ph:"",r:"Джон, ты часто ходишь в кафе?"},
-  {w:"J",n:"John",t:"Jo, all Owend no der Aarbecht! Ech drénken ëmmer e Kaffi a liesen d'Zeitung. Et ass meng Zäit fir mech selwer.",ph:"",r:"Да, каждый вечер после работы! Всегда пью кофе и читаю газету. Это моё время для себя."}
+  {w:"L",n:"Léon",t:"John, gees du oft an d'Café?",ph:"[Йон, гэс ду офт ан дэ Кафэ?]",r:"Джон, ты часто ходишь в кафе?"},
+  {w:"J",n:"John",t:"Jo, all Owend no der Aarbecht! Ech drénken ëmmer e Kaffi a liesen d'Zeitung. Et ass meng Zäit fir mech selwer.",ph:"[Йо, ал О́вэнт но дэр Арбэхт! Эх дрэнкэн эммэр э Кафи а лизэн дэ Цэйтунг. Эт ас мэнг Цэйт фир мэх зэлвэр]",r:"Да, каждый вечер после работы! Всегда пью кофе и читаю газету. Это моё время для себя."}
  ],
  ex:[
   {q:"Как заказать кофе по-люксембургски?",o:["Ech wëll e Kaffi","Ech hätt gäre e Kaffi","Gitt mir e Kaffi","E Kaffi, jo"],c:1,ok:"Верно! Ech hätt gäre... = Я бы хотел... (вежливая форма)",no:"Нет. Вежливо заказывают: Ech hätt gäre e Kaffi",exp:"hätt gäre — это сослагательное наклонение, как английское 'would like'. Очень вежливо!"},
@@ -529,8 +529,8 @@ var L = [
   {w:"L",n:"Léon",t:"Un der Keess, do riets.",ph:"[Ун дэр Кэс, до рэйтс]",r:"На кассе, там справа."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wou kafs du deng Liewensmëttel?",ph:"",r:"Джон, где ты покупаешь продукты?"},
-  {w:"J",n:"John",t:"Meeschtens am Cactus oder am Delhaize. Zu Lëtzebuerg si vill Supermarchéen. Ech probéieren ëmmer lokal Produiten ze kafen.",ph:"",r:"Чаще всего в Cactus или Delhaize. В Люксембурге много супермаркетов. Я всегда стараюсь покупать местные продукты."}
+  {w:"L",n:"Léon",t:"John, wou kafs du deng Liewensmëttel?",ph:"[Йон, ву кафс ду дэнг Ли́вэнс-мэтэль?]",r:"Джон, где ты покупаешь продукты?"},
+  {w:"J",n:"John",t:"Meeschtens am Cactus oder am Delhaize. Zu Lëtzebuerg si vill Supermarchéen. Ech probéieren ëmmer lokal Produiten ze kafen.",ph:"[Мэйштэнс ам Ка́ктус одэр ам Дэль-хэйс. Цу Лэцэбуэрг зи фил Зупэр-маршэн. Эх про-бэйрэн эммэр ло-каль Про-дуйтэн цэ ка́фэн]",r:"Чаще всего в Cactus или Delhaize. В Люксембурге много супермаркетов. Я всегда стараюсь покупать местные продукты."}
  ],
  ex:[
   {q:"Как спросить «Где хлеб?»",o:["Wou ass d'Mëllech?","Wou ass d'Bréit?","Ech sichen d'Bréit","Hutt dir Bréit?"],c:1,ok:"Верно! Wou ass d'Bréit? = Где хлеб?",no:"Нет. Где хлеб? = Wou ass d'Bréit?",exp:"wou = где, ass = есть/находится. d' = определённый артикль (как французское la/le)."},
@@ -556,8 +556,8 @@ var L = [
   {w:"L",n:"Léon",t:"Neen, guer näischt! De Bus, den Zuch, den Tram — alles gratis!",ph:"[Нэн, гуэр нэшт! Дэ Бус, дэн Цух, дэн Трам — а́лэс гра́тис!]",r:"Нет, совсем ничего! Автобус, поезд, трамвай — всё бесплатно!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, benotzt du oft den ëffentlechen Transport?",ph:"",r:"Джон, ты часто пользуешься общественным транспортом?"},
-  {w:"J",n:"John",t:"Jo, all Dag! Zanter Lëtzebuerg gratis Transport agefouert huet, hunn ech mäi Auto doheem gelooss. Et ass vill bequemer an écologesch!",ph:"",r:"Да, каждый день! С тех пор как Люксембург сделал транспорт бесплатным, я оставляю машину дома. Намного удобнее и экологично!"}
+  {w:"L",n:"Léon",t:"John, benotzt du oft den ëffentlechen Transport?",ph:"[Йон, бэ-нуцт ду офт дэн эфэнт-лэхэн Транспорт?]",r:"Джон, ты часто пользуешься общественным транспортом?"},
+  {w:"J",n:"John",t:"Jo, all Dag! Zanter Lëtzebuerg gratis Transport agefouert huet, hunn ech mäi Auto doheem gelooss. Et ass vill bequemer an écologesch!",ph:"[Йо, ал Дах! За́нтэр Лэцэбуэрг гра́тис Транспорт агэ-фуэрт хуэт, хун эх мэй Аото до-хэм гэ-лос. Эт ас фил бэквэмэр ан экологэш!]",r:"Да, каждый день! С тех пор как Люксембург сделал транспорт бесплатным, я оставляю машину дома. Намного удобнее и экологично!"}
  ],
  ex:[
   {q:"Что уникального в транспорте Люксембурга?",o:["Самый быстрый в Европе","Полностью бесплатный","Только на электричестве","Работает 24 часа"],c:1,ok:"Верно! С 2020 года весь общественный транспорт в Люксембурге бесплатный!",no:"Нет. Люксембург — первая страна в мире с бесплатным транспортом!",exp:"С 1 марта 2020 года Люксембург стал первой страной в мире где весь общественный транспорт полностью бесплатный."},
@@ -584,8 +584,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Natierlech! Ech kucken ëmmer all Grand Prix!",ph:"[Нату́рлэх! Эх ку́хэн э́мэр ал Грандпри!]",r:"Конечно! Я всегда смотрю каждый Гран-при!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéini hues du Fräizäit?",ph:"",r:"Джон, когда у тебя свободное время?"},
-  {w:"J",n:"John",t:"Normalerweis Samschdeg an Sonndeg. Ech spillen dann Tennis oder ginn mat der Famill spazéieren. Ëm Sonndeg kucken mir de Grand Prix!",ph:"",r:"Обычно суббота и воскресенье. Тогда играю в теннис или гуляю с семьей. По воскресеньям смотрим Гран-при!"}
+  {w:"L",n:"Léon",t:"John, wéini hues du Fräizäit?",ph:"[Йон, вэйни хуэс ду Фрэй-цэйт?]",r:"Джон, когда у тебя свободное время?"},
+  {w:"J",n:"John",t:"Normalerweis Samschdeg an Sonndeg. Ech spillen dann Tennis oder ginn mat der Famill spazéieren. Ëm Sonndeg kucken mir de Grand Prix!",ph:"[Норма-лэр-вэйс За́мш-дэх ан Зон-дэх. Эх шпилэн дан Тэнис одэр гин мат дэр Фамил шпа-цэйрэн. Эм Зон-дэх ку́хэн мир дэ Грандпри!]",r:"Обычно суббота и воскресенье. Тогда играю в теннис или гуляю с семьей. По воскресеньям смотрим Гран-при!"}
  ],
  ex:[
   {q:"Как по-люксембургски «воскресенье»?",o:["Samschdeg","Freideg","Sonndeg","Méindeg"],c:2,ok:"Верно! Sonndeg = воскресенье (от Sonn = солнце)",no:"Нет. Воскресенье = Sonndeg [Зон-дэх]",exp:"Sonndeg = день Солнца, Méindeg = день Луны. Как в немецком: Sonntag, Montag."},
@@ -612,8 +612,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Ech léieren dës Wieder op Lëtzebuergesch — well ech si Forest Fan!",ph:"[Эх лэйрэн дэс Ви́дэр оп Лэцэбуэргэш — вэл эх зи грусэн Фан!]",r:"Я учу эти слова по-люксембургски — потому что я большой фанат!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, follews du d'Formel 1?",ph:"",r:"Джон, ты следишь за Формулой 1?"},
-  {w:"J",n:"John",t:"Natierlech! Ech kucken all Course. Den neie Circuit zu Las Vegas war spektakulär! Mäi Favorit ass Hamilton, mä Verstappen dominéiert ganz kloer.",ph:"",r:"Конечно! Смотрю каждую гонку. Новая трасса в Лас-Вегасе была потрясающей! Мой фаворит Хэмилтон, но Ферстаппен явно доминирует."}
+  {w:"L",n:"Léon",t:"John, follews du d'Formel 1?",ph:"[Йон, фо-лэвс ду дэ Фор-мэль айн?]",r:"Джон, ты следишь за Формулой 1?"},
+  {w:"J",n:"John",t:"Natierlech! Ech kucken all Course. Den neie Circuit zu Las Vegas war spektakulär! Mäi Favorit ass Hamilton, mä Verstappen dominéiert ganz kloer.",ph:"[Нату́рлэх! Эх ку́хэн ал Курс. Дэн нэйэ Зир-куй цу Лас Вэгас вар шпэкта-ку-лэр! Мэй Фаво-ри́т ас Хэмилтон, мэ Фэрштапэн до-мини-эйрт ганц клоэр]",r:"Конечно! Смотрю каждую гонку. Новая трасса в Лас-Вегасе была потрясающей! Мой фаворит Хэмилтон, но Ферстаппен явно доминирует."}
  ],
  ex:[
   {q:"Как сказать «Какое напряжение!» по-люксембургски?",o:["Fantastesch!","Wat eng Spannung!","Kuck mol!","Super Course!"],c:1,ok:"Правильно! Wat eng Spannung! = Какое напряжение!",no:"Нет. Напряжение = Spannung. Wat eng Spannung! = Какое напряжение!",exp:"Spannung — немецкое слово, используется в люксембургском. Вы уже знаете немецкий через люксембургский!"},
@@ -640,8 +640,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Ausgezeechent! Dat bescht Iessen dat ech je giess hunn! D'Rechnung, wann ech gelift.",ph:"[Аусгэ-цэйхнэт! Дат бэшт Эсэн дат эх йэ гис хун!]",r:"Превосходно! Лучшее блюдо что я когда-либо ел! Счёт, пожалуйста."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, hues du al lëtzebuergesch Gericher probéiert?",ph:"",r:"Джон, ты пробовал люксембургские блюда?"},
-  {w:"J",n:"John",t:"Jo, vill! Judd mat Gaardebounen ass mäi Liiblingsgericht. Och Bouneschlupp am Wanter ass wonnerschéin. Ech sinn total verléift an d'lëtzebuergesch Kichen!",ph:"",r:"Да, многие! Judd mat Gaardebounen — моё любимое блюдо. Также Bouneschlupp зимой прекрасна. Я полностью влюблён в люксембургскую кухню!"}
+  {w:"L",n:"Léon",t:"John, hues du al lëtzebuergesch Gericher probéiert?",ph:"[Йон, хуэс ду аль лэцэбуэргэш Гэ-рихэр про-бэйрт?]",r:"Джон, ты пробовал люксембургские блюда?"},
+  {w:"J",n:"John",t:"Jo, vill! Judd mat Gaardebounen ass mäi Liiblingsgericht. Och Bouneschlupp am Wanter ass wonnerschéin. Ech sinn total verléift an d'lëtzebuergesch Kichen!",ph:"[Йо, фил! Йуд мат Гарэ-бу́нэн ас мэй Лэй-блингс-гэ-рихт. Ох Бу́нэ-шлуп ам Вантэр ас вонэр-шэйн. Эх зин тоталь фэр-лэйфт ан дэ лэцэбуэргэш Ки́хэн!]",r:"Да, многие! Judd mat Gaardebounen — моё любимое блюдо. Также Bouneschlupp зимой прекрасна. Я полностью влюблён в люксембургскую кухню!"}
  ],
  ex:[
   {q:"Что такое «Judd mat Gaardebounen»?",o:["Суп с овощами","Свинина с бобами — национальное блюдо","Рыба с картофелем","Десерт с кремом"],c:1,ok:"Верно! Judd mat Gaardebounen — копчёная свинина с бобами. Главное блюдо Люксембурга!",no:"Нет. Judd mat Gaardebounen = копчёная шейка свинины с бобами",exp:"Judd = шейка (копчёная), Gaardebounen = садовые бобы. Это символ люксембургской кухни!"},
@@ -668,8 +668,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Mäi Jong spillt Schach mat mir. Hien ass schon zimlech gutt!",ph:"[Мэй Йонг шпилт Шах мат мир. Хин ас шон цимлэх гут!]",r:"Мой сын играет в шахматы со мной. Он уже довольно хороший!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéi grouss ass deng Famill?",ph:"",r:"Джон, какая у тебя большая семья?"},
-  {w:"J",n:"John",t:"Mir sinn véier: meng Fra, mir an eis zwee Kanner. Mäi Jong ass an der Schoul zu Lëtzebuerg, an hien léiert Lëtzebuergesch do. Hien schwätzt et schon besser wéi ech!",ph:"",r:"Нас четверо: моя жена, я и двое детей. Мой сын учится в школе в Люксембурге и изучает люксембургский там. Он уже говорит лучше меня!"}
+  {w:"L",n:"Léon",t:"John, wéi grouss ass deng Famill?",ph:"[Йон, вэй грос ас дэнг Фамил?]",r:"Джон, какая у тебя большая семья?"},
+  {w:"J",n:"John",t:"Mir sinn véier: meng Fra, mir an eis zwee Kanner. Mäi Jong ass an der Schoul zu Lëtzebuerg, an hien léiert Lëtzebuergesch do. Hien schwätzt et schon besser wéi ech!",ph:"[Мир зин фэйр: мэнг Фра, мир ан эйс цвэй Канэр. Мэй Йонг ас ан дэр Шул цу Лэцэбуэрг, ан хин лэйрт Лэцэбуэргэш до. Хин швэцт эт шон бэсэр вэй эх!]",r:"Нас четверо: моя жена, я и двое детей. Мой сын учится в школе в Люксембурге и изучает люксембургский там. Он уже говорит лучше меня!"}
  ],
  ex:[
   {q:"Как сказать «У меня есть жена» по-люксембургски?",o:["Ech hunn eng Fra","Meng Fra ass...","Ech hunn e Mann","Ech hunn e Kand"],c:0,ok:"Верно! Ech hunn eng Fra = У меня есть жена",no:"Нет. У меня есть жена = Ech hunn eng Fra",exp:"hunn = иметь (как немецкое haben). eng = артикль женского рода. Fra = женщина/жена."},
@@ -697,8 +697,8 @@ var L = [
   {w:"L",n:"Léon",t:"Haha! Mir gesinn! Gutt gespillt!",ph:"[Хаха! Мир гэзин! Гут гэ-шпилт!]",r:"Ха-ха! Посмотрим! Хорошо сыграно!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, spills du och Schach?",ph:"",r:"Джон, ты тоже играешь в шахматы?"},
-  {w:"J",n:"John",t:"Keen bëssen, mä net esou gutt wéi Andrey! Ech ginn heiansdo an de Schachclub fir Turnéier ze kucken. D'Atmosphär ass fantastisch — lëtzebuergesch, franséisch an däitsch, alles gläichzäiteg!",ph:"",r:"Немного, но не так хорошо как Андрей! Иногда хожу в шахматный клуб посмотреть турниры. Атмосфера фантастическая — люксембургский, французский и немецкий, всё одновременно!"}
+  {w:"L",n:"Léon",t:"John, spills du och Schach?",ph:"[Йон, шпилс ду ох Шах?]",r:"Джон, ты тоже играешь в шахматы?"},
+  {w:"J",n:"John",t:"Keen bëssen, mä net esou gutt wéi Andrey! Ech ginn heiansdo an de Schachclub fir Turnéier ze kucken. D'Atmosphär ass fantastisch — lëtzebuergesch, franséisch an däitsch, alles gläichzäiteg!",ph:"[Кэн бэшэн, мэ нэт эзоу гут вэй Андрэй! Эх гин хэй-анс-до ан дэ Шах-клуб фир Тур-нэйэр цэ ку́хэн. Дэ Атмос-фэр ас фантас-тиш — лэцэбуэргэш, фран-зэйш ан дэйтш, а́лэс глэйх-цэй-тэх!]",r:"Немного, но не так хорошо как Андрей! Иногда хожу в шахматный клуб посмотреть турниры. Атмосфера фантастическая — люксембургский, французский и немецкий, всё одновременно!"}
  ],
  ex:[
   {q:"Как предложить сыграть в шахматы?",o:["Spills du Schach?","Wëlls du eng Partie spillen?","Ech spillen Schach","Wou ass de Schachclub?"],c:1,ok:"Верно! Wëlls du eng Partie spillen? = Хочешь сыграть партию?",no:"Нет. Предложение = Wëlls du eng Partie spillen?",exp:"wëlls = хочешь (2 лицо ед.ч.). spillen = играть. Partie = партия (от французского)."},
@@ -725,8 +725,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Merci, Léon. Ech ginn muer, wann ech keen bessert fillen.",ph:"[Мэрси, Леон. Эх гин муэр, ван эх кэн бэ́сэрт фи́лэн]",r:"Спасибо, Léon. Пойду завтра, если не почувствую себя лучше."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéi ass d'Gesondheetsversuergung zu Lëtzebuerg?",ph:"",r:"Джон, как обстоит дело со здравоохранением в Люксембурге?"},
-  {w:"J",n:"John",t:"Exzellent! D'Krankekeess deckt bal alles of. Ech bezuelen nëmmen e klenge Selbstbedeelegung. D'Qualitéit ass héich an d'Waartszäiten sinn kuerz. Ech sinn gläckeg hei ze liewen!",ph:"",r:"Превосходно! Страховая касса покрывает почти всё. Плачу только небольшую долю. Качество высокое и время ожидания короткое. Счастлив жить здесь!"}
+  {w:"L",n:"Léon",t:"John, wéi ass d'Gesondheetsversuergung zu Lëtzebuerg?",ph:"[Йон, вэй ас дэ Гэзонт-хэйтс-фэр-зуэр-гунг цу Лэцэбуэрг?]",r:"Джон, как обстоит дело со здравоохранением в Люксембурге?"},
+  {w:"J",n:"John",t:"Exzellent! D'Krankekeess deckt bal alles of. Ech bezuelen nëmmen e klenge Selbstbedeelegung. D'Qualitéit ass héich an d'Waartszäiten sinn kuerz. Ech sinn gläckeg hei ze liewen!",ph:"[Экс-цэлэнт! Дэ Кранкэ-кэс дэкт баль а́лэс аф. Эх бэ-цуэлэн нэммэн э клэнгэ Зэлпст-бэ-дэлэ-гунг. Дэ Квалити-эйт ас хэйх ан дэ Вартс-цэй-тэн зин куэрц. Эх зин глэкэх хэй цэ лэйвэн!]",r:"Превосходно! Страховая касса покрывает почти всё. Плачу только небольшую долю. Качество высокое и время ожидания короткое. Счастлив жить здесь!"}
  ],
  ex:[
   {q:"Как сказать «У меня болит голова» по-люксембургски?",o:["Ech sinn krank.","Mir wéit de Kapp.","Ech hunn Féiwer.","Mir wéit de Bauch."],c:1,ok:"Верно! Mir wéit de Kapp = У меня болит голова",no:"Нет. Голова болит = Mir wéit de Kapp [Мир вэйт дэ Кап]",exp:"wéit = болит. de Kapp = голова. de Bauch = живот. Дословно: «Мне болит голова»."},
@@ -753,8 +753,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Jo, ech weess! Lëtzebuerg ass e ganz internationale Land.",ph:"[Йо, эх вэс! Лэцэбуэрг ас э ганц интэрна-цьона́лэс Ланд]",r:"Да, знаю! Люксембург очень международная страна."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wou wunns du?",ph:"",r:"Джон, где ты живёшь?"},
-  {w:"J",n:"John",t:"Ech wunnen zu Bettemburg, no bei der Grenz mat Frankräich. Et ass méi bëlleg wéi an der Stad Lëtzebuerg, mä ech kommen schnell mat dem Zuch. D'Noperen si frëndlech — Lëtzebuerger, Fransousen a Portugisen!",ph:"",r:"Живу в Беттамбуре, близко к границе с Францией. Дешевле чем в городе Люксембург, но быстро добираюсь на поезде. Соседи дружелюбные — люксембуржцы, французы и португальцы!"}
+  {w:"L",n:"Léon",t:"John, wou wunns du?",ph:"[Йон, ву вунс ду?]",r:"Джон, где ты живёшь?"},
+  {w:"J",n:"John",t:"Ech wunnen zu Bettemburg, no bei der Grenz mat Frankräich. Et ass méi bëlleg wéi an der Stad Lëtzebuerg, mä ech kommen schnell mat dem Zuch. D'Noperen si frëndlech — Lëtzebuerger, Fransousen a Portugisen!",ph:"[Эх вунэн цу Бэтэм-бурх, но бэй дэр Грэнц мат Франк-рэйх. Эт ас мэй бэлэх вэй ан дэр Штат Лэцэбуэрг, мэ эх комэн шнэль мат дэм Цух. Дэ Но́пэрэн зи фрэнт-лэх — Лэцэбуэргэр, Фран-цузэн а Порту-ги́зэн!]",r:"Живу в Беттамбуре, близко к границе с Францией. Дешевле чем в городе Люксембург, но быстро добираюсь на поезде. Соседи дружелюбные — люксембуржцы, французы и португальцы!"}
  ],
  ex:[
   {q:"Что означает «Cross-border» применительно к Люксембургу?",o:["Турист","Живёт в соседней стране и работает в Люксембурге","Гражданин двух стран","Работает за рубежом"],c:1,ok:"Верно! Cross-border = фронтальер: живёт во Франции/Бельгии/Германии, работает в Люксембурге",no:"Нет. Cross-border = фронтальер (живёт за границей, работает в Лю-ке)",exp:"Около 200 000 человек ежедневно въезжают в Люксембург на работу из трёх соседних стран!"},
@@ -781,8 +781,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Dat léiere mir! Dofir sinn ech hei bei dir!",ph:"[Дат лэйрэн мир! Дофир зин эх хэй бэй дир!]",r:"Это мы учим! Поэтому я здесь у тебя!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéi ass den Aarbechtsmaart zu Lëtzebuerg?",ph:"",r:"Джон, как рынок труда в Люксембурге?"},
-  {w:"J",n:"John",t:"Ganz gutt! D'Chômage-Taux ass vun den niddregsten an Europa. Mäi Gehalt ass gutt, mä d'Liewenskäschten si och héich. Mä ech klaage net — et ass e super Land fir ze liewen!",ph:"",r:"Очень хорошо! Уровень безработицы один из самых низких в Европе. Зарплата хорошая, но и стоимость жизни высокая. Но я не жалуюсь — отличная страна для жизни!"}
+  {w:"L",n:"Léon",t:"John, wéi ass den Aarbechtsmaart zu Lëtzebuerg?",ph:"[Йон, вэй ас дэн Арбэхтс-март цу Лэцэбуэрг?]",r:"Джон, как рынок труда в Люксембурге?"},
+  {w:"J",n:"John",t:"Ganz gutt! D'Chômage-Taux ass vun den niddregsten an Europa. Mäi Gehalt ass gutt, mä d'Liewenskäschten si och héich. Mä ech klaage net — et ass e super Land fir ze liewen!",ph:"[Ганц гут! Дэ Шома́ж-то ас фун дэн нидрэхстэн ан Ойропа. Мэй Гэха́лт ас гут, мэ дэ Ли́вэнс-кэштэн зи ох хэйх. Мэ эх кла́гэ нэт — эт ас э зупэр Ланд фир цэ лэйвэн!]",r:"Очень хорошо! Уровень безработицы один из самых низких в Европе. Зарплата хорошая, но и стоимость жизни высокая. Но я не жалуюсь — отличная страна для жизни!"}
  ],
  ex:[
   {q:"Как сказать «Я работаю в банке»?",o:["Ech hunn eng Aarbecht","Ech schaffen bei enger Banque","Ech sichen Aarbecht","Ech maachen Aarbecht"],c:1,ok:"Верно! Ech schaffen bei enger Banque = Я работаю в банке",no:"Нет. Работаю в банке = Ech schaffen bei enger Banque",exp:"schaffen = работать (как немецкое schaffen, но здесь = arbeiten). bei = при/в. Banque = банк (от французского)."},
@@ -809,8 +809,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Da musse mir schaffen! Ech wëll d'Nationalitéit kréien!",ph:"[Да мусэ мир шафэн! Эх вэл дэ Националитэйт крэйэн!]",r:"Тогда надо работать! Я хочу получить гражданство!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, hues du de Sproochentest schon gemaach?",ph:"",r:"Джон, ты уже сдавал языковой тест?"},
-  {w:"J",n:"John",t:"Jo, virun engem Joer! Et war schwéier, mä ech hunn et packt. D'Prüfung huet zwou Deeler: Nolauschteren an Schwätzen. Ech empfeelen all Dag ze üben — net just virun dem Test!",ph:"",r:"Да, год назад! Было сложно, но я справился. Экзамен состоит из двух частей: аудирование и говорение. Рекомендую практиковаться каждый день — не только перед тестом!"}
+  {w:"L",n:"Léon",t:"John, hues du de Sproochentest schon gemaach?",ph:"[Йон, хуэс ду дэ Шпрохэн-тэст шон гэ-мах?]",r:"Джон, ты уже сдавал языковой тест?"},
+  {w:"J",n:"John",t:"Jo, virun engem Joer! Et war schwéier, mä ech hunn et packt. D'Prüfung huet zwou Deeler: Nolauschteren an Schwätzen. Ech empfeelen all Dag ze üben — net just virun dem Test!",ph:"[Йо, ви́рун энгэм Йор! Эт вар швэйэр, мэ эх хун эт пакт. Дэ Прю́фунг хуэт цву Дэлэр: Ноль-ауш-тэрэн ан Швэцэн. Эх эмп-фэлэн ал Дах цэ ю́бэн — нэт йуст ви́рун дэм Тэст!]",r:"Да, год назад! Было сложно, но я справился. Экзамен состоит из двух частей: аудирование и говорение. Рекомендую практиковаться каждый день — не только перед тестом!"}
  ],
  ex:[
   {q:"Что нужно для получения люксембургского гражданства?",o:["Только жить 5 лет","Сдать Sproochentest по люксембургскому","Знать историю страны","Платить налоги 10 лет"],c:1,ok:"Правильно! Sproochentest = обязательный языковой тест для получения гражданства",no:"Нет. Sproochentest — обязательный экзамен по люксембургскому языку",exp:"Для гражданства нужно: жить 5+ лет, пройти курс гражданского образования, сдать Sproochentest (A2-B1)."},
@@ -836,8 +836,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Ech léiwen de Summer méi! Ideal fir de Grand Prix ze kucken!",ph:"[Эх лэйвэн дэ Зумэр мэй! Идэаль фир дэ Грандпри цэ ку́хэн!]",r:"Мне больше нравится лето! Идеально для просмотра Гран-при!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wat ass deng Lieblingsjoereszäit?",ph:"",r:"Джон, какое твоё любимое время года?"},
-  {w:"J",n:"John",t:"Den Hierscht! D'Blieder sinn magnifique an d'Temperaturen si perfekt. Ech goe vill wanderen an de Lëtzebuerger Ardennen.",ph:"",r:"Осень! Листья великолепны и температуры идеальны. Много хожу в походы в люксембургских Арденнах."}
+  {w:"L",n:"Léon",t:"John, wat ass deng Lieblingsjoereszäit?",ph:"[Йон, ват ас дэнг Лэй-блингс-йорэс-цэйт?]",r:"Джон, какое твоё любимое время года?"},
+  {w:"J",n:"John",t:"Den Hierscht! D'Blieder sinn magnifique an d'Temperaturen si perfekt. Ech goe vill wanderen an de Lëtzebuerger Ardennen.",ph:"[Дэн Хиршт! Дэ Бли́дэр зин маньи-фик ан дэ Тэмпэра-тю́рэн зи пэр-фэкт. Эх гоэ фил вандэрэн ан дэ Лэцэбуэргэр Ар-дэнэн]",r:"Осень! Листья великолепны и температуры идеальны. Много хожу в походы в люксембургских Арденнах."}
  ],
  ex:[
   {q:"Как сказать «Идёт дождь» по-люксембургски?",o:["Et schneit.","D'Sonn schéngt.","Et reeent.","Et ass kal."],c:2,ok:"Верно! Et reeent = Идёт дождь",no:"Нет. Дождь идёт = Et reeent [Эт рэйэнт]",exp:"reeent от немецкого regnet. Заметьте — в люксембургском часто удваивают гласные!"},
@@ -862,8 +862,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Zanter Joeren! Ech sinn glécklech wann mäi Favorit gewënnt.",ph:"[Зантэр Ёрэн! Эх зин глэклэх ван мэй Фавори́т гэвэнт]",r:"Годами! Я счастлив когда мой фаворит побеждает."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, vermësst du deng Heemecht?",ph:"",r:"Джон, ты скучаешь по родине?"},
-  {w:"J",n:"John",t:"Heiansdo jo. Ech vermësse meng Famill an England. Mä ech fillen mech wuel zu Lëtzebuerg. Et ass mäi zweete Heem ginn.",ph:"",r:"Иногда да. Скучаю по семье в Англии. Но чувствую себя хорошо в Люксембурге. Он стал моим вторым домом."}
+  {w:"L",n:"Léon",t:"John, vermësst du deng Heemecht?",ph:"[Йон, фэр-мэст ду дэнг Хэй-мэхт?]",r:"Джон, ты скучаешь по родине?"},
+  {w:"J",n:"John",t:"Heiansdo jo. Ech vermësse meng Famill an England. Mä ech fillen mech wuel zu Lëtzebuerg. Et ass mäi zweete Heem ginn.",ph:"[Хэй-анс-до йо. Эх фэр-мэсэ мэнг Фамил ан Э́нглант. Мэ эх фи́лэн мэх вуэль цу Лэцэбуэрг. Эт ас мэй цвэй-тэ Хэм гин]",r:"Иногда да. Скучаю по семье в Англии. Но чувствую себя хорошо в Люксембурге. Он стал моим вторым домом."}
  ],
  ex:[
   {q:"Как сказать «Я счастлив» по-люксембургски?",o:["Ech sinn traureg.","Ech sinn midd.","Ech sinn glécklech.","Ech fillen mech gutt."],c:2,ok:"Верно! Ech sinn glécklech = Я счастлив",no:"Нет. Счастлив = Ech sinn glécklech [Эх зин глэклэх]",exp:"glécklech похоже на немецкое glücklich. Вы уже начинаете видеть связь!"},
@@ -888,8 +888,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Jo. Ech wëll Suen op mäi Schachclub zu Moskau schécken — eng Umeldungsgebühr.",ph:"[Йо. Эх вэл Зуэн оп мэй Шах-клуб цу Моска шэкэн — энг Умэлдунгс-гэбюр]",r:"Да. Хочу отправить деньги в мой шахматный клуб в Москве — регистрационный взнос."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéi eng Banken empfiehlst du?",ph:"",r:"Джон, какие банки ты рекомендуешь?"},
-  {w:"J",n:"John",t:"Ech sinn bei der Spuerkeess, déi ass liicht a gutt fir Alldag. Mä et gëtt och digital Banken wéi Revolut déi vill Expaten benotzen.",ph:"",r:"Я в Spuerkeess, она простая и хорошая для ежедневных нужд. Но есть и цифровые банки как Revolut, которые используют многие экспаты."}
+  {w:"L",n:"Léon",t:"John, wéi eng Banken empfiehlst du?",ph:"[Йон, вэй энг Банкэн эмп-филст ду?]",r:"Джон, какие банки ты рекомендуешь?"},
+  {w:"J",n:"John",t:"Ech sinn bei der Spuerkeess, déi ass liicht a gutt fir Alldag. Mä et gëtt och digital Banken wéi Revolut déi vill Expaten benotzen.",ph:"[Эх зин бэй дэр Шпуэр-кэс, дэй ас лихт а гут фир Ал-дах. Мэ эт гэт ох диги-таль Банкэн вэй Рэво-лю́т дэй фил Экс-па́тэн бэ-нуцэн]",r:"Я в Spuerkeess, она простая и хорошая для ежедневных нужд. Но есть и цифровые банки как Revolut, которые используют многие экспаты."}
  ],
  ex:[
   {q:"Как сказать «Открыть счёт»?",o:["e Kont maachen","e Kont opmaachen","eng Banque fannen","Suen deposéieren"],c:1,ok:"Верно! e Kont opmaachen = открыть счёт",no:"Нет. Открыть счёт = e Kont opmaachen",exp:"op- = приставка 'открыть'. maachen = делать. Многие глаголы в lb с отделяемыми приставками как в немецком!"},
@@ -916,8 +916,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Super! Merci, Léon! Bis geschwënn!",ph:"[Зупэр! Мэрси, Леон! Бис гэшвэн!]",r:"Отлично! Спасибо, Léon! До скорого!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, benotzt du WhatsApp oder ruffs du un?",ph:"",r:"Джон, ты пользуешься WhatsApp или звонишь?"},
-  {w:"J",n:"John",t:"Meeschtens WhatsApp fir Frënn a Famill. Mä professionell ruffs ech ëmmer un — e Telefongespréich ass méi perséinlech.",ph:"",r:"Чаще WhatsApp для друзей и семьи. Но профессионально всегда звоню — телефонный разговор более личный."}
+  {w:"L",n:"Léon",t:"John, benotzt du WhatsApp oder ruffs du un?",ph:"[Йон, бэ-нуцт ду Вотсап одэр руфс ду ун?]",r:"Джон, ты пользуешься WhatsApp или звонишь?"},
+  {w:"J",n:"John",t:"Meeschtens WhatsApp fir Frënn a Famill. Mä professionell ruffs ech ëmmer un — e Telefongespréich ass méi perséinlech.",ph:"[Мэйштэнс Вотсап фир Фрэн а Фамил. Мэ профэ-цьо-нэль руфс эх эммэр ун — э Тэлэфон-гэшпрэйх ас мэй пэр-зэйн-лэх]",r:"Чаще WhatsApp для друзей и семьи. Но профессионально всегда звоню — телефонный разговор более личный."}
  ],
  ex:[
   {q:"Как сказать «Алло, кто говорит?»",o:["Wou bass du?","Hallo, wien schwätzt do?","Ech sinn do","Schwätz mat mir"],c:1,ok:"Верно! Hallo, wien schwätzt do? = Алло, кто говорит?",no:"Нет. Алло, кто говорит? = Hallo, wien schwätzt do?",exp:"wien = кто. schwätzt = говорит. do = там/здесь. Как и в немецком."},
@@ -944,8 +944,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Et mécht Spaass! Bis zum nächste Mol, Léon!",ph:"[Эт мэхт Шпас! Бис цум нэхстэн Моль, Леон!]",r:"Это весело! До следующего раза, Léon!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wat war deen éischten Dag mat Lëtzebuergesch?",ph:"",r:"Джон, каким был твой первый день с люксембургским?"},
-  {w:"J",n:"John",t:"Schwéier mä spannend! D'éischt Wierder — Moien, merci, wann ech gelift — hunn alles geännert. D'Leit si méi frëndlech wann een hir Sprooch schwätzt!",ph:"",r:"Сложным, но интересным! Первые слова — Moien, merci, wann ech gelift — изменили всё. Люди дружелюбнее когда говоришь на их языке!"}
+  {w:"L",n:"Léon",t:"John, wat war deen éischten Dag mat Lëtzebuergesch?",ph:"[Йон, ват вар дэн эйштэн Дах мат Лэцэбуэргэш?]",r:"Джон, каким был твой первый день с люксембургским?"},
+  {w:"J",n:"John",t:"Schwéier mä spannend! D'éischt Wierder — Moien, merci, wann ech gelift — hunn alles geännert. D'Leit si méi frëndlech wann een hir Sprooch schwätzt!",ph:"[Швэйэр мэ шпанэнт! Дэ эйшт Ви́рдэр — Мо́йен, мэрси, ван эх гэ-лифт — хун а́лэс гэ-эндэрт. Дэ Лэйт зи мэй фрэнт-лэх ван эн хир Шпрох швэцт!]",r:"Сложным, но интересным! Первые слова — Moien, merci, wann ech gelift — изменили всё. Люди дружелюбнее когда говоришь на их языке!"}
  ],
  ex:[
   {q:"Как сказать «Я хочу продолжать!»",o:["Ech ka schwätzen!","Ech wëll weider maachen!","Et mécht Spaass!","Ech verstinn!"],c:1,ok:"Верно! Ech wëll weider maachen! = Я хочу продолжать!",no:"Нет. Хочу продолжать = Ech wëll weider maachen!",exp:"wëll = хочу. weider = дальше/продолжать. maachen = делать. Вы уже составляете предложения!"},
@@ -972,8 +972,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Russesch, Englesch, bëssen Däitsch an... Lëtzebuergesch! Ech léiere gäre.",ph:"[Русэш, Э́нглэш, бэшэн Дэйтш ан... Лэцэбуэргэш! Эх лэйрэ гэрэ]",r:"Русский, английский, немного немецкий и... люксембургский! Я люблю учиться."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéi war den Entretien wéi du hei op Lëtzebuerg koums?",ph:"",r:"Джон, каким было собеседование когда ты приехал в Люксембург?"},
-  {w:"J",n:"John",t:"Ganz professionell mä och entspaant. Ech hunn op Englesch geschwat well mäi Lëtzebuergesch nach schwaach war. Haut wier ech de Sproochentest virum Entretien maachen!",ph:"",r:"Очень профессиональное, но и расслабленное. Говорил по-английски потому что мой люксембургский был ещё слабым. Сегодня я бы сначала сдал языковой тест!"}
+  {w:"L",n:"Léon",t:"John, wéi war den Entretien wéi du hei op Lëtzebuerg koums?",ph:"[Йон, вэй вар дэн Антрэ-тьен вэй ду хэй оп Лэцэбуэрг кумс?]",r:"Джон, каким было собеседование когда ты приехал в Люксембург?"},
+  {w:"J",n:"John",t:"Ganz professionell mä och entspaant. Ech hunn op Englesch geschwat well mäi Lëtzebuergesch nach schwaach war. Haut wier ech de Sproochentest virum Entretien maachen!",ph:"[Ганц профэ-цьо-нэль мэ ох энт-шпант. Эх хун оп Э́нглэш гэ-швот вэль мэй Лэцэбуэргэш нох швах вар. Хаут вир эх дэ Шпрохэн-тэст ви́рум Антрэ-тьен махэн!]",r:"Очень профессиональное, но и расслабленное. Говорил по-английски потому что мой люксембургский был ещё слабым. Сегодня я бы сначала сдал языковой тест!"}
  ],
  ex:[
   {q:"Андрей сравнивает работу с чем?",o:["С формулой 1","С шахматами — стратегическое мышление","С люксембургским языком","С программированием"],c:1,ok:"Верно! Андрей говорит что стратегическое мышление в шахматах помогает в работе!",no:"Нет. Андрей сравнивает стратегическое мышление в IT с шахматами",exp:"Отличный приём! Связывать свои увлечения с профессиональными навыками на собеседовании."},
@@ -1001,8 +1001,8 @@ var L = [
   {w:"L",n:"Léon",t:"Natierlech. Gitt op Besserung, Andrey!",ph:"[Нату́рлэх. Гит оп Бэсэрунг, Андрэй!]",r:"Конечно. Поправляйтесь, Андрей!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, hues du de Medezinleescht hei schonn erausgefaasst?",ph:"",r:"Джон, ты уже разобрался с медициной здесь?"},
-  {w:"J",n:"John",t:"Jo! Ech sinn beim Médecin Généraliste ageschriwwen. Wann ech ee brauchen, ruffs ech un a kommen dee selwechten Dag. Et ass vill besser wéi an England!",ph:"",r:"Да! Зарегистрирован у участкового врача. Когда нужно — звоню и прихожу в тот же день. Намного лучше чем в Англии!"}
+  {w:"L",n:"Léon",t:"John, hues du de Medezinleescht hei schonn erausgefaasst?",ph:"[Йон, хуэс ду дэ Мэдэ-цин-лэшт хэй шон эраус-гэ-фаст?]",r:"Джон, ты уже разобрался с медициной здесь?"},
+  {w:"J",n:"John",t:"Jo! Ech sinn beim Médecin Généraliste ageschriwwen. Wann ech ee brauchen, ruffs ech un a kommen dee selwechten Dag. Et ass vill besser wéi an England!",ph:"[Йо! Эх зин бэйм Мэдэ-сэн Жэнэра-лист агэ-шривэн. Ван эх эй браухэн, руфс эх ун а комэн дэй зэлвэхтэн Дах. Эт ас фил бэсэр вэй ан Э́нглант!]",r:"Да! Зарегистрирован у участкового врача. Когда нужно — звоню и прихожу в тот же день. Намного лучше чем в Англии!"}
  ],
  ex:[
   {q:"Как сообщить об аллергии на пенициллин?",o:["Ech hunn Féiwer","Ech sinn allergësch géint Penicillin","Mir wéit de Kapp","Ech brauche Penicillin"],c:1,ok:"Верно! Ech sinn allergësch géint Penicillin = У меня аллергия на пенициллин",no:"Нет. Аллергия на = allergësch géint. Очень важная медицинская фраза!",exp:"allergësch = аллергичный. géint = против/на. Запомните эту фразу — она может быть жизненно важной!"},
@@ -1030,8 +1030,8 @@ var L = [
   {w:"L",n:"Léon",t:"Direkt, haut! Zu Lëtzebuerg geet dat séier.",ph:"[Дирэкт, хаут! Цу Лэцэбуэрг гэт дат зэйэр]",r:"Прямо сейчас, сегодня! В Люксембурге это делается быстро."}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wéi war deng Erfahrung um Gemengamt?",ph:"",r:"Джон, каким был твой опыт в муниципалитете?"},
-  {w:"J",n:"John",t:"Iwwerraschend einfach! Ech hat en Rendez-vous online gemaach an hunn net méi wéi 20 Minutten gewaart. D'Beamten si frëndlech a schwätzen Englesch wann néideg.",ph:"",r:"Удивительно просто! Записался онлайн и ждал не больше 20 минут. Чиновники дружелюбные и говорят по-английски если нужно."}
+  {w:"L",n:"Léon",t:"John, wéi war deng Erfahrung um Gemengamt?",ph:"[Йон, вэй вар дэнг Эрфарунг ум Гэмэнг-амт?]",r:"Джон, каким был твой опыт в муниципалитете?"},
+  {w:"J",n:"John",t:"Iwwerraschend einfach! Ech hat en Rendez-vous online gemaach an hunn net méi wéi 20 Minutten gewaart. D'Beamten si frëndlech a schwätzen Englesch wann néideg.",ph:"[Ивэр-рашэнт эйнфах! Эх хат эн Рандэ-ву онлайн гэ-мах ан хун нэт мэй вэй цванцэх Мину́тэн гэ-варт. Дэ Бэ-амтэн зи фрэнт-лэх а швэцэн Э́нглэш ван нэйдэх]",r:"Удивительно просто! Записался онлайн и ждал не больше 20 минут. Чиновники дружелюбные и говорят по-английски если нужно."}
  ],
  ex:[
   {q:"Что нужно принести при регистрации адреса?",o:["Только паспорт","Паспорт и копию договора аренды","Рабочий договор","Медицинскую справку"],c:1,ok:"Верно! Passeport + Koprouw vum Loyer-Kontrakt = паспорт + копия договора аренды",no:"Нет. Нужны паспорт И копия договора аренды",exp:"Кoprouw = копия. Loyer-Kontrakt = договор аренды. Loyer — от французского слова для аренды."},
@@ -1058,8 +1058,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Du hues Recht! Schach a Lëtzebuergesch zesummen — dat ass perfekt!",ph:"[Ду хуэс Рэхт! Шах а Лэцэбуэргэш цэза́мэн — дат ас пэрфэкт!]",r:"Ты прав! Шахматы и люксембургский вместе — это идеально!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, hues du jeemools en Schach-Tournoi gespillt?",ph:"",r:"Джон, ты когда-нибудь играл в шахматном турнире?"},
-  {w:"J",n:"John",t:"Eemol! Ech hunn verluer, mä et war eng fantatsesch Erfarung. D'Atmosphär am Schachclub ass ganz international — de Schach verbënnt d'Leit iwwer all Grenzen.",ph:"",r:"Один раз! Я проиграл, но это был фантастический опыт. Атмосфера в шахматном клубе очень интернациональная — шахматы объединяют людей через все границы."}
+  {w:"L",n:"Léon",t:"John, hues du jeemools en Schach-Tournoi gespillt?",ph:"[Йон, хуэс ду йэ-молс эн Шах-Турнуа гэ-шпилт?]",r:"Джон, ты когда-нибудь играл в шахматном турнире?"},
+  {w:"J",n:"John",t:"Eemol! Ech hunn verluer, mä et war eng fantatsesch Erfarung. D'Atmosphär am Schachclub ass ganz international — de Schach verbënnt d'Leit iwwer all Grenzen.",ph:"[Эй-моль! Эх хун фэр-луэр, мэ эт вар энг фантас-тэш Эрфарунг. Дэ Атмос-фэр ам Шах-клуб ас ганц интэрна-цьональ — дэ Шах фэр-бэнт дэ Лэйт и́вэр ал Грэнцэн]",r:"Один раз! Я проиграл, но это был фантастический опыт. Атмосфера в шахматном клубе очень интернациональная — шахматы объединяют людей через все границы."}
  ],
  ex:[
   {q:"Сколько раундов в турнире, на который записался Андрей?",o:["Пять","Шесть","Семь","Восемь"],c:2,ok:"Верно! Siwen Ronnen = семь раундов",no:"Нет. Siwen = семь. В турнире siwen Ronnen",exp:"siwen = 7 (как немецкое sieben). Ronnen = раунды (мн.ч. от Ronne)."},
@@ -1086,8 +1086,8 @@ var L = [
   {w:"A",n:"Andrey",t:"Merci fir alles, Léon! Lëtzebuerg ass mäi Heem! Moien! Bis geschwënn!",ph:"[Мэрси фир а́лэс, Леон! Лэцэбуэрг ас мэй Хэм! Мо́йен! Бис гэшвэн!]",r:"Спасибо за всё, Léon! Люксембург — мой дом! До скорого!"}
  ],
  jd:[
-  {w:"L",n:"Léon",t:"John, wat géifs du Andrey roden?",ph:"",r:"Джон, что бы ты посоветовал Андрею?"},
-  {w:"J",n:"John",t:"Schwätz Lëtzebuergesch all Dag! Mat de Noperen, am Supermarché, am Schachclub, beim F1-kucken mat Frënn. D'Sprooch léiert een am beschten am Liewen — net nëmmen am Cours!",ph:"",r:"Говори по-люксембургски каждый день! С соседями, в супермаркете, в шахматном клубе, при просмотре F1 с друзьями. Язык лучше всего учишь в жизни — не только на курсах!"}
+  {w:"L",n:"Léon",t:"John, wat géifs du Andrey roden?",ph:"[Йон, ват гэйфс ду Андрэй ро́дэн?]",r:"Джон, что бы ты посоветовал Андрею?"},
+  {w:"J",n:"John",t:"Schwätz Lëtzebuergesch all Dag! Mat de Noperen, am Supermarché, am Schachclub, beim F1-kucken mat Frënn. D'Sprooch léiert een am beschten am Liewen — net nëmmen am Cours!",ph:"[Швэц Лэцэбуэргэш ал Дах! Мат дэ Но́пэрэн, ам Зупэр-маршэ, ам Шах-клуб, бэйм Эф-айн-ку́хэн мат Фрэн. Дэ Шпрох лэйрт эн ам бэштэн ам Лэйвэн — нэт нэммэн ам Курс!]",r:"Говори по-люксембургски каждый день! С соседями, в супермаркете, в шахматном клубе, при просмотре F1 с друзьями. Язык лучше всего учишь в жизни — не только на курсах!"}
  ],
  ex:[
   {q:"Чему Андрей научился за блок A1?",o:["Только базовым приветствиям","Языку + применял его в реальных ситуациях F1 и шахмат","Только грамматике","Только числам"],c:1,ok:"Правильно! Андрей выучил язык И применял его в реальных ситуациях!",no:"Нет. Андрей применял язык в кафе, у врача, в клубе, о F1 и шахматах!",exp:"Персонализированное обучение — самое эффективное! Когда учишь язык через свои интересы, он запоминается намного лучше."},
@@ -1332,7 +1332,7 @@ function buildDlg(dialogs, type) {
     var isL = d.w === 'L';
     var isA = d.w === 'A';
     var isJ = d.w === 'J';
-    var txt = d.t.replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+    var txt = d.t.replace(/'/g,'\\u0027').replace(/"/g,'&quot;');
     var rid = 'r' + type + '_' + i;
     var lbl = isL ? ' &mdash; \u0443\u0447\u0438\u0442\u0435\u043b\u044c\u043d\u0438\u0446\u0430' : isJ ? ' (A2)' : ' &mdash; \u0432\u044b!';
     var dispName = isL ? 'L\u00e9a' : d.n;
@@ -1404,7 +1404,7 @@ function buildWords() {
   var h = '';
   for (var i = 0; i < l.words.length; i++) {
     var w = l.words[i];
-    var txt = w.cz.replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+    var txt = w.cz.replace(/'/g,'\\u0027').replace(/"/g,'&quot;');
     h += '<button class="wcard" onclick="spk(\'' + txt + '\',0.8)">'
       + '<div class="wic">' + w.ic + '</div>'
       + '<div class="wcz">' + w.cz + '</div>'
@@ -1428,7 +1428,7 @@ function buildExercises() {
       + '<div class="exq">' + ex.q + '</div>'
       + '<div class="opts" id="opts' + l.id + '_' + i + '">';
     for (var j = 0; j < ex.o.length; j++) {
-      var ot = ex.o[j].replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+      var ot = ex.o[j].replace(/'/g,'\\u0027').replace(/"/g,'&quot;');
       h += '<button class="opt" onclick="chk(' + l.id + ',' + i + ',' + j + ',' + ex.c + ',\'' + ot + '\')">' + ex.o[j] + '</button>';
     }
     h += '</div><div class="fb" id="fb' + l.id + '_' + i + '"></div></div>';
@@ -1483,7 +1483,7 @@ function buildExam() {
       + (q.type === 'listen' ? '&#x1F3A7; \u041f\u043e\u043d\u0438\u043c\u0430\u043d\u0438\u0435 \u043d\u0430 \u0441\u043b\u0443\u0445' : q.type === 'grammar' ? '&#x1F4DD; \u0413\u0440\u0430\u043c\u043c\u0430\u0442\u0438\u043a\u0430' : '&#x1F4D6; \u041b\u0435\u043a\u0441\u0438\u043a\u0430')
       + '</div>';
     if (q.audio) {
-      var atxt = q.audio.replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+      var atxt = q.audio.replace(/'/g,'\\u0027').replace(/"/g,'&quot;');
       h += '<div class="exam-q-audio">'
         + '<button onclick="spk(\'' + atxt + '\',0.8)" style="width:36px;height:36px;border-radius:50%;background:var(--bl);border:none;color:#fff;font-size:16px;cursor:pointer">&#x25B6;</button>'
         + '<span style="font-size:13px;color:var(--bl);margin-left:4px">\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u0447\u0442\u043e\u0431\u044b \u0443\u0441\u043b\u044b\u0448\u0430\u0442\u044c</span>'
@@ -1493,7 +1493,7 @@ function buildExam() {
       + '<div style="font-size:12px;color:var(--txt2);margin-bottom:10px;font-style:italic">&#x1F4A1; ' + q.hint + '</div>'
       + '<div class="opts" id="eopts_' + q.id + '">';
     for (var j = 0; j < q.o.length; j++) {
-      var ot = q.o[j].replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+      var ot = q.o[j].replace(/'/g,'\\u0027').replace(/"/g,'&quot;');
       h += '<button class="opt" onclick="examChk(' + q.id + ',' + j + ',' + q.c + ',\'' + ot + '\')">' + q.o[j] + '</button>';
     }
     h += '</div><div class="fb" id="efb_' + q.id + '"></div></div>';
