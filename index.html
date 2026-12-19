@@ -1943,13 +1943,14 @@ checkVoiceAndShow();
     return;
   }
   try {
-    var mod = await import('https://unpkg.com/@realtimex/piper-tts-web@1.1.1/dist/piper-tts-web.js');
+    var mod = await import('https://esm.sh/@realtimex/piper-tts-web@1.1.1');
     var prog = document.getElementById('vm-piper-progress');
     var bar = document.getElementById('vm-piper-bar');
     var pct = document.getElementById('vm-piper-pct');
     if (prog) prog.style.display = 'block';
     await mod.download('lb_LU-marylux-medium', function(p) {
-      var v = Math.round((p || 0) * 100);
+      if (!p || !p.total) return;
+      var v = Math.round((p.loaded / p.total) * 100);
       if (bar) bar.style.width = v + '%';
       if (pct) pct.textContent = v + '%';
     });
